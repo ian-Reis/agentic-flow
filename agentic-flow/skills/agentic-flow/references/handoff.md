@@ -56,4 +56,4 @@ Do not re-read the whole repository; search and read only what you change.
 
 Why each part: the ordered, limited reading list saves context; "Owner decisions override" stops the agent from following a stale doc; stage stops with "continue" keep the Owner in control of a long run; the environment notes carry hard-won lessons so they are not relearned.
 
-Use this form when the task is bigger than one queue prompt or the agent will run without the queue. For ordinary queue tasks, the task prompt plus `context.md` is already the kickoff.
+Use this form when the task is bigger than one queue prompt or the agent will run without the queue. For ordinary queue tasks, the task prompt plus `context.md` is already the kickoff, wrapped in the short dispatch prompt of `dispatch.md`.

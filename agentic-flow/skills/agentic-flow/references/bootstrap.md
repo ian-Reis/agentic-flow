@@ -10,7 +10,7 @@ Look at the directory first (language, build files, tests, existing README). Ask
 - How it is built, run and tested (or that none exists yet).
 - The **source of truth**: where edits are made, and what is generated or mirrored and must never be edited by hand.
 - Hard rules: security, data, things never to touch.
-- Whether other agents will run in parallel (affects the `Areas` discipline) and whether the Owner wants model routing.
+- Whether other agents will run in parallel (affects the `Areas` discipline) and whether the Owner wants a model mapping other than the default in `model-routing.md`.
 
 If the answers are obvious from the repository, do not ask.
 
@@ -38,4 +38,4 @@ Before features, queue a first sequence of tasks that builds testing: unit tests
 
 - Run `python <skill-dir>/scripts/lint_docs.py <project-dir>` and fix what it reports.
 - Tell the Owner what you created, what decisions you recorded on their behalf, and what only they can do.
-- Give them the phrase to open Builder sessions (see `roles.md`).
+- Ask for approval of the first task and say which model it will run on. Once approved, dispatch it yourself (`dispatch.md`).

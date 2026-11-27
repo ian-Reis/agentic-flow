@@ -20,7 +20,7 @@ Front door for every agent. Keep it short and current. Detail lives in `{{DOCS}}
 - <rule>
 
 ## Working method
-This project uses the `agentic-flow` method. Read `{{DOCS}}/flow/context.md` before any task; the queue is `{{DOCS}}/flow/QUEUE.md`; decisions are in `{{DOCS}}/flow/DECISIONS.md`.
+This project uses the `agentic-flow` method: the Director dispatches each approved task to a Builder sub-agent on the model of its tier, then analyzes the report with the Owner. Read `{{DOCS}}/flow/context.md` before any task; the queue is `{{DOCS}}/flow/QUEUE.md`; decisions are in `{{DOCS}}/flow/DECISIONS.md`.
 
 ## Index: the task touches X -> read Y
 | Task touches | Read |

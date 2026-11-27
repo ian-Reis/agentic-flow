@@ -1,11 +1,11 @@
 ---
 name: agentic-flow
-description: Set up and run a file-based multi-agent workflow for a NEW project - an Owner who decides, a Director who plans and writes task prompts, and Builders who execute from a queue and prove their work with reports. Covers the task queue, task prompts, decision log, reports with evidence, session handoffs and model routing, all kept as plain files so no agent depends on memory. Use this skill whenever the user starts a new project that agents will build, wants to organize agent work, split work into tasks or prompts for sub-agents or other sessions, create a backlog/queue/orchestration setup, hand work off between sessions, record decisions, or mentions director/builder, orchestrator, sub-agents, "docs for agents", or "a flow for agents" - even if they do not name the method. Also use it to resume work in a project that was bootstrapped with this flow (docs/flow/ exists). Not for one-off coding tasks, and not for reshaping an existing project that already has its own conventions.
+description: Set up and run a file-based multi-agent workflow for a NEW project - an Owner who decides, a Director who plans, writes task prompts, dispatches each approved task to a Builder sub-agent on the right model and reviews its report with the Owner. Covers the task queue, task prompts, model routing, decision log, reports with evidence and session handoffs, all kept as plain files. Use this skill whenever the user starts a new project that agents will build, wants to organize agent work, split work into tasks for sub-agents, create a backlog/queue/orchestration setup, hand work off between sessions, record decisions, or mentions director/builder, orchestrator, sub-agents, "docs for agents", or "a flow for agents" - even if they do not name the method. Also use it to resume work in a project bootstrapped with this flow (docs/flow/ exists). Not for one-off coding tasks, or for reshaping a project that has its own conventions.
 ---
 
 # Agentic Flow
 
-Agents forget everything between sessions, and parallel agents cannot see each other's heads. This flow fixes both by making **files the only memory and the only channel**: the Owner decides, the Director turns decisions into written, verifiable tasks, Builders execute them and leave evidence. Anything not written down does not exist for the next agent.
+Agents forget everything between sessions, and parallel agents cannot see each other's heads. This flow fixes both by making **files the only memory and the only channel**: the Owner decides, the Director turns decisions into written, verifiable tasks, **dispatches each approved task to its own Builder sub-agent on the model that fits it**, and analyzes the resulting report with the Owner. Anything not written down does not exist for the next agent.
 
 It is project-agnostic on purpose. Nothing here assumes a language, engine or tool; project-specific rules live in the project's own `CLAUDE.md` and `docs/flow/context.md`, which this skill helps you create.
 
@@ -22,10 +22,10 @@ Paths written `docs/...` in this skill mean the project's **flow root**: `docs/`
 ## Step 1 - Know your role (ask once if unclear)
 
 - **Owner** - the human. Decides, approves, answers questions, does what only a human can (accounts, payments, publishing).
-- **Director** - plans. Analyzes ideas against the existing docs and code, records decisions, writes task prompts, keeps the queue coherent, reads reports. Does not implement.
-- **Builder** - executes one task at a time from the queue and proves it.
+- **Director** - plans and orchestrates. Analyzes ideas against the existing docs and code, records decisions, writes task prompts, keeps the queue coherent, **dispatches** approved tasks to Builder sub-agents with the right model, verifies their reports and goes through them with the Owner. Does not implement.
+- **Builder** - normally a sub-agent launched by the Director for one task. Executes it, proves it and writes the report.
 
-If the user opened this session to talk, plan or create tasks, you are the Director. If they asked you to run tasks from the queue, you are a Builder. If you are alone (no other agents), use **solo mode**: do the Director pass and the Builder pass as separate steps with the Owner's approval between them, and verify your own work in a fresh read-back pass rather than trusting memory. Details: `references/roles.md`.
+If the user opened this session to talk, plan, create tasks or get them done through the flow, you are the Director. If you were launched for a task, or asked to run queue tasks yourself, you are a Builder. If there are no sub-agents and no other sessions, use **solo mode**: do the Director pass and the Builder pass as separate steps with the Owner's approval between them, and verify your own work in a fresh read-back pass rather than trusting memory. Details: `references/roles.md`.
 
 ## Director loop
 
@@ -33,10 +33,14 @@ If the user opened this session to talk, plan or create tasks, you are the Direc
 2. **Record the decision** in `docs/flow/DECISIONS.md` (see `references/decisions.md`). Undecided things go to `IDEAS.md`, not the queue.
 3. **Write the task prompt** from `docs/tasks/_TEMPLATE.md` and add its row to `QUEUE.md` (see `references/task-prompt.md` for the quality checklist and for splitting big problems into diagnose -> fix -> regression sequences).
 4. **Keep the queue coherent.** When a decision changes, adjust every `ready` prompt it affects. Never edit an `in-progress` prompt; write a continuation task that supersedes the changed part.
-5. **Verify independently.** When a task reaches `verify`, check the evidence yourself (read back, re-run, sample) before marking it `done` or `rework`. A Builder never closes its own task.
-6. **Tell the Owner** what you decided on their behalf (so they can correct it) and what only they can do.
+5. **Get approval.** Tell the Owner what you decided on their behalf (so they can correct it), which model each task will run on, and what only they can do. Approved tasks become `ready`.
+6. **Dispatch.** Launch each `ready` task as its own Builder sub-agent, passing the model of its `Model tier` explicitly. In parallel only when `Areas` do not collide. Do not do the task yourself (`references/dispatch.md`).
+7. **Verify independently.** When the sub-agent returns, read its report (not only its final message) and check the evidence yourself (read back, re-run, sample). A Builder never closes its own task.
+8. **Analyze with the Owner.** Present what was delivered, what you verified, what was not, and your recommendation. Wait for the answer, then mark `done` or `rework` and dispatch the next `ready` task.
 
 ## Builder loop
+
+When the Director dispatched you, your task is already chosen and reserved: skip step 2, do not edit `QUEUE.md`, do only that task, and end with a short summary that points to the report (`references/dispatch.md`).
 
 1. Read `docs/flow/context.md` fully (it changes) and the sections of `CLAUDE.md` the prompt points to.
 2. Pick the first `ready` task whose `Needs` are `done` and whose `Areas` do not collide with an `in-progress` task. **Reserve it first** (status `in-progress`, your name) before touching anything.
@@ -45,7 +49,7 @@ If the user opened this session to talk, plan or create tasks, you are the Direc
 5. **Measure, do not theorize.** Every cause you claim and every fix you make is backed by a number, log or capture.
 6. Meet the Definition of Done (`references/definition-of-done.md`), update the docs the change touches, restore any temporary test state.
 7. Write the report (`references/report.md`), set the task to `verify`, move on.
-8. Doubt that would change the result: write it in `QUESTIONS.md`, mark the task `blocked`, take the next one. Do not guess.
+8. Doubt that would change the result: write it in `QUESTIONS.md` and do not guess. A dispatched Builder reports `blocked` and stops; a Builder in its own session marks the task `blocked` and takes the next one.
 
 ## Principles
 
@@ -53,6 +57,7 @@ If the user opened this session to talk, plan or create tasks, you are the Direc
 - **Measure, do not theorize.** Confident theories are often wrong; evidence is cheap.
 - **Reuse before creating.** Duplicate systems are the most common way parallel agents hurt a project.
 - **Small and proven beats big and presumed.** One task fits one session and proves itself.
+- **Right model for the task.** Every task carries a tier, and its Builder is launched on that tier's model.
 - **The Owner decides.** The Director makes clear what it decided for them. Decisions are cited, not reopened.
 - **Never stop the line for perfection.** Deliver what is proven and report what is missing.
 - **Be honest in reports.** What was not verified, and why, is part of the report.
@@ -65,13 +70,14 @@ Read a file only when you reach the step it serves.
 |---|---|
 | `references/bootstrap.md` | starting a new project |
 | `references/roles.md` | unsure of a role's limits, solo mode, talking to the Owner |
+| `references/dispatch.md` | launching Builder sub-agents and analyzing their reports with the Owner |
 | `references/queue-and-states.md` | touching `QUEUE.md`, reserving tasks, parallel work |
 | `references/task-prompt.md` | writing or splitting tasks |
 | `references/report.md` | finishing a task |
 | `references/definition-of-done.md` | before setting `verify` or `done` |
 | `references/decisions.md` | recording or citing a decision |
 | `references/handoff.md` | ending a session mid-work, or kicking off a fresh session or sub-agent |
-| `references/model-routing.md` | choosing which model runs a task |
+| `references/model-routing.md` | choosing the tier and model of each task |
 | `references/docs-conventions.md` | creating or reorganizing docs |
 
 ## Scripts

@@ -5,7 +5,7 @@ You are the engineer responsible for this task of the project {{PROJECT_NAME}}.
 
 - **Needs:** NNN, NNN (if any is not `done`, stop and report)
 - **Areas touched:** <areas> -> **mandatory checks:** <unit + smoke for those areas>
-- **Model tier:** light | standard | heavy | frontier (optional)
+- **Model tier:** light | standard | heavy | frontier (required: the Director launches the Builder on that model)
 
 ## Owner decision (YYYY-MM-DD)
 What was decided, in the Owner's words when that helps. Cite `D###`. Do not reopen.

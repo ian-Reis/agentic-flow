@@ -11,6 +11,6 @@ A task may move to `verify` only when all of this is true. The Director re-check
 - The report is written in the standard format, including what was *not* verified.
 - The queue row says `verify`, and the prompt is not edited afterwards.
 
-`done` is set by someone other than the Builder who did the work (or, in solo mode, by a separate cold read-back pass that says so).
+`done` is set by someone other than the Builder who did the work (or, in solo mode, by a separate cold read-back pass that says so), and only after the Director has gone through the verification with the Owner.
 
 Why so strict: each item is something that has silently failed in real projects - a test config left on, a doc left stale, a "works" without a number. Cheap to check at the end, expensive to find three tasks later.

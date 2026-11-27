@@ -33,7 +33,7 @@ Then ask the Owner **one short round** of questions (AskUserQuestion, up to 4 qu
 1. What the project is and what the first milestone's "done" looks like.
 2. The source of truth: where edits happen, and what is generated or mirrored and must never be hand-edited.
 3. Hard rules: security, data, things never to touch.
-4. Will several agents run in parallel (affects how strictly `Areas` are used)? Should model routing be used?
+4. May tasks run in parallel (affects how strictly `Areas` are used)? Keep the default model per tier (`references/model-routing.md`) or change it?
 
 Never guess an answer. Anything still unknown is written as a single line `TODO (owner): <question>` so it stays visible.
 
@@ -89,8 +89,6 @@ Finish with a short message to the Owner (no more than ~15 lines):
 - the decisions you recorded, and the ones you made on their behalf that they should confirm;
 - the open `TODO (owner)` lines;
 - what they must do: approve task `001` (say "approve 001"), and anything only a human can do;
-- the phrase to open Builder sessions in other windows (with the real path):
+- what happens next: on approval, you launch a Builder sub-agent for the task on the model of its tier (name it) and bring its report back for the two of you to analyze.
 
-> Read `<flow>/flow/context.md` and follow the Builder loop of the `agentic-flow` skill. You are a Builder. Take the next `ready` task from `<flow>/flow/QUEUE.md`.
-
-Do not start implementing any task in this session. Initializing is the Director's job; building starts only after the Owner approves.
+Never implement a task yourself, and do not dispatch before the Owner approves. Once they do, follow `${CLAUDE_PLUGIN_ROOT}/skills/agentic-flow/references/dispatch.md`: reserve the row, launch the sub-agent with the explicit model, read and verify its report, analyze it with the Owner, then close it or send it back.

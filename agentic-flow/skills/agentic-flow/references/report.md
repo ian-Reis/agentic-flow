@@ -23,4 +23,4 @@ Reports are **historical**: after they are written they are not edited. A new re
 
 ## After writing
 
-Set the task to `verify` in `QUEUE.md`. The Director verifies independently and sets `done` or `rework`.
+A dispatched Builder returns a short final message that points to the report and leaves `QUEUE.md` to the Director; a Builder in its own session sets the task to `verify`. Either way the Director verifies independently, analyzes the report with the Owner (`dispatch.md`) and sets `done` or `rework`.

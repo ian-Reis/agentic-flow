@@ -13,7 +13,7 @@
 - **ID**: three digits, assigned in creation order, never reused. The task file is `docs/tasks/<ID>-<slug>.md`.
 - **Needs**: IDs that must be `done` first, comma-separated, or `-`.
 - **Areas**: the systems or directories the task touches. Builders use this to avoid collisions.
-- **Builder**: who holds it while `in-progress`; `-` otherwise.
+- **Builder**: who holds it while `in-progress`, with the model for a sub-agent (`builder-012 (sonnet)`); `-` otherwise.
 - Keep cells short. Detail belongs in the task file or report; long text inside table cells makes the queue unreadable.
 
 ## States
@@ -22,18 +22,18 @@
 |---|---|---|
 | `draft` | Written but not approved by the Owner | Director |
 | `ready` | Approved and executable now | Director |
-| `in-progress` | Reserved by a Builder | Builder (before touching anything) |
-| `verify` | Builder finished; report written; awaiting independent check | Builder |
+| `in-progress` | Reserved for a Builder | Director at dispatch, or the Builder in its own session (before touching anything) |
+| `verify` | Builder finished; report written; awaiting independent check | Director when a sub-agent returns, or the Builder in its own session |
 | `blocked` | Waiting on a question, a missing prerequisite or an Owner action | Builder or Director |
 | `rework` | Verification failed; reason is in the report or a note | Director |
-| `done` | Independently verified | Director (never the Builder who built it) |
+| `done` | Independently verified and analyzed with the Owner | Director (never the Builder who built it) |
 | `superseded` | Replaced by a later task; name it in the title or the task file | Director |
 
 Typical path: `draft -> ready -> in-progress -> verify -> done`, with `blocked` and `rework` as side exits.
 
 ## Reserving a task
 
-Set `in-progress` and your name in `Builder` **before** reading deeper or editing anything. In a shared file tree this is the lock: two Builders never take the same task. If you cannot update the file, you cannot safely start.
+With sub-agents, the Director reserves each row **before** launching and is the only writer of `QUEUE.md`, so parallel Builders cannot overwrite each other. A Builder in its own session sets `in-progress` and its name in `Builder` **before** reading deeper or editing anything. In a shared file tree this is the lock: two Builders never take the same task. If you cannot update the file, you cannot safely start.
 
 ## Parallel work
 
@@ -47,7 +47,7 @@ Set `in-progress` and your name in `Builder` **before** reading deeper or editin
 A doubt that would change the result is not a license to guess. The Builder:
 1. writes the question in `docs/flow/QUESTIONS.md` with the task ID and the options it sees;
 2. sets the task to `blocked`;
-3. takes the next eligible task.
+3. stops (dispatched sub-agent) or takes the next eligible task (own session).
 
 The Director answers (or asks the Owner), then returns the task to `ready`.
 

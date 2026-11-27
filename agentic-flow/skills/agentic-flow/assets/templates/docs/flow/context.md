@@ -24,10 +24,11 @@ Temporary test configuration must be reverted before a task is finished.
 <Code style, comments, naming, UI/visual standard, language of code and docs.>
 
 ## Queue and coordination
-- The queue is `{{DOCS}}/flow/QUEUE.md`. Reserve a task (`in-progress` + your name) before touching anything.
+- The queue is `{{DOCS}}/flow/QUEUE.md`. Builders are normally sub-agents dispatched by the Director: the task arrives reserved and only the Director edits the queue. A Builder in its own session reserves the task (`in-progress` + name) before touching anything.
 - Do not edit another Builder's prompt, or any prompt that is not yours.
-- Doubt that would change the result: write it in `QUESTIONS.md`, mark `blocked`, take the next task.
-- You never set `done`; set `verify` and the Director verifies independently.
+- Doubt that would change the result: write it in `QUESTIONS.md` and report `blocked`. Do not guess.
+- You never set `done`. The Director verifies independently and analyzes the report with the Owner first.
+- Model per tier: light = `haiku`, standard = `sonnet`, heavy = `opus`, frontier = `fable` or the strongest available. The Owner may change it here.
 
 ## Report
 Template: `{{DOCS}}/reports/_TEMPLATE.md`. Full format and evidence rules: the `agentic-flow` skill, `references/report.md` (if the plugin is installed).

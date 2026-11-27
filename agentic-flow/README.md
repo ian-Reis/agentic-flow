@@ -1,6 +1,6 @@
 # agentic-flow
 
-A file-based multi-agent workflow for any new project. An **Owner** decides, a **Director** plans and writes task prompts, and **Builders** execute them from a queue and prove their work with reports. Everything is plain files (queue, decisions, reports, handoff), so no agent depends on memory.
+A file-based multi-agent workflow for any new project. An **Owner** decides; a **Director** plans, writes task prompts and dispatches each approved one to a **Builder** sub-agent on the model that fits it; the Builder proves its work with a report, which the Director verifies and analyzes with the Owner. Everything is plain files (queue, decisions, reports, handoff), so no agent depends on memory.
 
 ## Commands and skills
 

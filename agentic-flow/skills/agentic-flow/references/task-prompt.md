@@ -1,6 +1,6 @@
 # Task prompts
 
-A prompt is one task that fits a single Builder session and proves itself. It must be enough on its own: the Builder has no memory of the conversation that produced it. The template to copy is `docs/tasks/_TEMPLATE.md` (source: `assets/templates/docs/tasks/_TEMPLATE.md`).
+A prompt is one task that fits a single Builder (usually one sub-agent run) and proves itself. It must be enough on its own: the Builder has no memory of the conversation that produced it. The template to copy is `docs/tasks/_TEMPLATE.md` (source: `assets/templates/docs/tasks/_TEMPLATE.md`).
 
 ## Sections and why each exists
 
@@ -25,6 +25,8 @@ A prompt is one task that fits a single Builder session and proves itself. It mu
 - [ ] Covers the bad paths: cancel midway, error, exit, unexpected end.
 - [ ] States what not to do and what must stay unchanged.
 - [ ] `Needs` and `Areas` are filled in the queue row.
+- [ ] `Model tier` is set in the header: it decides which model the sub-agent runs on.
+- [ ] Steps that need the Owner are named, since a sub-agent cannot ask.
 - [ ] Other prompts and docs affected by this one were adjusted.
 
 Vague prompts ("polish it") produce arbitrary output. When the target is a feeling or a look, name a reference and a boundary: "level of X, without turning into Y", then attach a number or an example the Builder can check.

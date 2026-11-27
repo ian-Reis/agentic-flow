@@ -7,7 +7,7 @@ One agent plans and writes tasks. Other agents execute them from a queue and pro
 ## What it does
 
 - Adds the command `/agentic-flow:init`, which creates the workflow structure in the current project.
-- Adds the skill `agentic-flow`, which Claude loads on its own when you plan tasks, write prompts for sub-agents, hand work off between sessions, or record decisions.
+- Adds the skill `agentic-flow`, which Claude loads on its own when you plan tasks, write prompts for sub-agents, hand work off between sessions, or record decisions. The Director dispatches each approved task to a Builder sub-agent on the model that fits it, then analyzes the report with you.
 
 ## The workflow
 

@@ -1,5 +1,5 @@
 {
   "name": "agentic-flow",
-  "description": "A file-based multi-agent workflow for any new project: Owner decides, Director plans and writes task prompts, Builders execute from a queue and prove their work. Includes /agentic-flow:init to scaffold it.",
-  "version": "0.2.0"
+  "description": "A file-based multi-agent workflow for any new project: Owner decides; Director plans, writes task prompts and dispatches Builder sub-agents on the right model; reports are analyzed with the Owner. Includes /agentic-flow:init to scaffold it.",
+  "version": "0.3.0"
 }
