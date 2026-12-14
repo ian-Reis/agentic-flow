@@ -118,9 +118,10 @@ def check_queue(project: Path, flow: str, rep: Report) -> None:
 def iter_docs(project: Path, flow: str):
     """Files to check. In an isolated install only the flow root is ours."""
     if flow == "docs":
-        claude = project / "CLAUDE.md"
-        if claude.is_file():
-            yield claude
+        for name in ("CLAUDE.md", "AGENTS.md"):
+            entry = project / name
+            if entry.is_file():
+                yield entry
     base = project / flow
     if base.is_dir():
         yield from sorted(base.rglob("*.md"))

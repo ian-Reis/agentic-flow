@@ -1,6 +1,6 @@
 ---
 name: agentic-flow
-description: Set up and run a file-based multi-agent workflow for a NEW project - an Owner who decides, a Director who plans, writes task prompts, dispatches each approved task to a Builder sub-agent on the right model and reviews its report with the Owner. Covers the task queue, task prompts, model routing, decision log, reports with evidence and session handoffs, all kept as plain files. Use this skill whenever the user starts a new project that agents will build, wants to organize agent work, split work into tasks for sub-agents, create a backlog/queue/orchestration setup, hand work off between sessions, record decisions, or mentions director/builder, orchestrator, sub-agents, "docs for agents", or "a flow for agents" - even if they do not name the method. Also use it to resume work in a project bootstrapped with this flow (docs/flow/ exists). Not for one-off coding tasks, or for reshaping a project that has its own conventions.
+description: Set up and run a file-based multi-agent workflow in Codex (GPT) or Claude Code for a NEW project - an Owner who decides, a Director who plans, writes task prompts, dispatches each approved task to a Builder sub-agent on the right model and reviews its report with the Owner. Covers the task queue, task prompts, model routing, decision log, reports with evidence and session handoffs, all kept as plain files. Use this skill whenever the user starts a new project that agents will build, wants to organize agent work, split work into tasks for sub-agents, create a backlog/queue/orchestration setup, hand work off between sessions, record decisions, or mentions director/builder, orchestrator, sub-agents, "docs for agents", or "a flow for agents" - even if they do not name the method. Also use it to resume work in a project bootstrapped with this flow (docs/flow/ exists). Not for one-off coding tasks, or for reshaping a project that has its own conventions.
 ---
 
 # Agentic Flow
@@ -9,6 +9,8 @@ Agents forget everything between sessions, and parallel agents cannot see each o
 
 It is project-agnostic on purpose. Nothing here assumes a language, engine or tool; project-specific rules live in the project's own `CLAUDE.md` and `docs/flow/context.md`, which this skill helps you create.
 
+In Codex, read `AGENTS.md` wherever this guide mentions `CLAUDE.md`. Bootstrap with `--client codex`. Use `references/model-routing.md` before dispatch. For one-off requests outside the queue, answer directly. Keep related edits and checks in one task when they share a deliverable. Avoid agents for planning chatter, status or relaying results.
+
 ## Step 0 - Work out the situation
 
 Paths written `docs/...` in this skill mean the project's **flow root**: `docs/` for a new project, or `docs/agentic/` when the project already had its own `docs/` (the flow then sits beside their documentation and never edits it). `scripts/init_project.py` picks the root and `scripts/lint_docs.py` finds it.
@@ -16,7 +18,7 @@ Paths written `docs/...` in this skill mean the project's **flow root**: `docs/`
 | You see | Do this |
 |---|---|
 | New project, no flow yet | **Bootstrap**: read `references/bootstrap.md`, then run `scripts/init_project.py` (or the user's `/agentic-flow:init`) |
-| `docs/flow/` or `docs/agentic/flow/` exists (made by this flow) | **Resume**: read `CLAUDE.md`, `<flow root>/flow/context.md`, `QUEUE.md`, `DECISIONS.md`, `HANDOFF.md` (in that order), then Step 1 |
+| `docs/flow/` or `docs/agentic/flow/` exists (made by this flow) | **Resume**: read `CLAUDE.md`, `<flow root>/flow/context.md`, `QUEUE.md`, relevant entries of `DECISIONS.md`, current section of `HANDOFF.md` (in that order), then Step 1 |
 | Existing project with its own docs and conventions, no flow | Do not reshape or move their files. Install the flow isolated in `docs/agentic/` (the init command does this) and append, never rewrite, a short section to their `CLAUDE.md`. If the user wants less than that, offer to borrow single pieces (the task prompt template, the report format) |
 
 ## Step 1 - Know your role (ask once if unclear)
@@ -34,7 +36,7 @@ If the user opened this session to talk, plan, create tasks or get them done thr
 3. **Write the task prompt** from `docs/tasks/_TEMPLATE.md` and add its row to `QUEUE.md` (see `references/task-prompt.md` for the quality checklist and for splitting big problems into diagnose -> fix -> regression sequences).
 4. **Keep the queue coherent.** When a decision changes, adjust every `ready` prompt it affects. Never edit an `in-progress` prompt; write a continuation task that supersedes the changed part.
 5. **Get approval.** Tell the Owner what you decided on their behalf (so they can correct it), which model each task will run on, and what only they can do. Approved tasks become `ready`.
-6. **Dispatch.** Launch each `ready` task as its own Builder sub-agent, passing the model of its `Model tier` explicitly. In parallel only when `Areas` do not collide. Do not do the task yourself (`references/dispatch.md`).
+6. **Dispatch.** Launch each `ready` task as its own Builder sub-agent, using the available model and effort for its tier. In parallel only when `Areas` do not collide. Do not do the task yourself (`references/dispatch.md`).
 7. **Verify independently.** When the sub-agent returns, read its report (not only its final message) and check the evidence yourself (read back, re-run, sample). A Builder never closes its own task.
 8. **Analyze with the Owner.** Present what was delivered, what you verified, what was not, and your recommendation. Wait for the answer, then mark `done` or `rework` and dispatch the next `ready` task.
 

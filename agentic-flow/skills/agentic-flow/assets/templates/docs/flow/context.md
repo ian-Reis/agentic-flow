@@ -28,7 +28,8 @@ Temporary test configuration must be reverted before a task is finished.
 - Do not edit another Builder's prompt, or any prompt that is not yours.
 - Doubt that would change the result: write it in `QUESTIONS.md` and report `blocked`. Do not guess.
 - You never set `done`. The Director verifies independently and analyzes the report with the Owner first.
-- Model per tier: light = `haiku`, standard = `sonnet`, heavy = `opus`, frontier = `fable` or the strongest available. The Owner may change it here.
+- Codex uses the GPT section of the skill's model-routing.md and available area roles.
+- Claude Code model per tier: light = `haiku`, standard = `sonnet`, heavy = `opus`, frontier = `fable` or the strongest available. The Owner may change it here.
 
 ## Report
 Template: `{{DOCS}}/reports/_TEMPLATE.md`. Full format and evidence rules: the `agentic-flow` skill, `references/report.md` (if the plugin is installed).

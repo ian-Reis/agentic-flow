@@ -17,9 +17,9 @@ Owner approves -> Director dispatches (task + model) -> sub-agent builds and wri
 ## Steps
 
 1. Re-read the task file. The sub-agent knows only what is written: if the prompt is not enough, fix it first.
-2. Pick the model from the task's `Model tier` (`model-routing.md`; the project's `context.md` may override the mapping). **Always pass the model explicitly**, or the sub-agent silently inherits the Director's.
+2. Pick the model from the task's `Model tier` (`model-routing.md`; the project's `context.md` may override the mapping). Use the active client's routing rules. Record inherited settings as inherited when the actual model is unknown.
 3. Reserve the row: status `in-progress`, Builder `builder-<ID> (<model>)`.
-4. Launch it with the sub-agent tool. In Claude Code: `Agent` with `subagent_type: "general-purpose"`, `model` set to the tier's model, a short `description`, and the kickoff prompt below. Independent tasks go in one message so they run together.
+4. Launch it with the sub-agent tool. In Codex use the available agent tool and area role, following `model-routing.md`. In Claude Code: `Agent` with `subagent_type: "general-purpose"`, `model` set to the tier's model, a short `description`, and the kickoff prompt below. Independent tasks go in one message so they run together.
 5. Tell the Owner what was launched: task, model and why that tier.
 6. Wait. Do not do the task yourself, do not touch its areas, never predict or invent its result.
 
@@ -58,7 +58,7 @@ Add only what the files do not hold (for example the Owner's language, or how to
 
 ## Rework and blocked
 
-- `rework`: dispatch a new sub-agent whose prompt points to the failed report and says what to fix. After two failures on one model, go up a tier.
+- `rework`: reuse the same Builder with the failing check and expected result. Escalate per model-routing.md when needed.
 - `blocked`: take the question to the Owner, record the answer, set `ready`, dispatch again pointing to the earlier report.
 
 ## Without sub-agents

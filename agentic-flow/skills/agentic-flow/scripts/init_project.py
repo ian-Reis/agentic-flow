@@ -37,6 +37,7 @@ def choose_docs_dir(target: Path, requested: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--client", choices=("claude","codex"), default="claude")
     parser.add_argument("--target", required=True, help="project root directory")
     parser.add_argument("--name", required=True, help="project name")
     parser.add_argument("--docs-dir", default="auto", help="flow root relative to target (default: auto)")
@@ -62,11 +63,15 @@ def main() -> int:
         rel = src.relative_to(TEMPLATES).as_posix()
         if rel == "docs" or rel.startswith("docs/"):
             rel = docs_dir + rel[len("docs"):]
+        if args.client == "codex" and rel == "CLAUDE.md":
+            rel = "AGENTS.md"
         dest = target / rel
         if dest.exists():
             skipped.append(rel)
             continue
         text = src.read_text(encoding="utf-8")
+        if args.client == "codex":
+            text = text.replace("CLAUDE.md", "AGENTS.md")
         for key, value in subs.items():
             text = text.replace(key, value)
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -85,7 +90,7 @@ def main() -> int:
         print(f"  created  {rel}")
     for rel in skipped:
         print(f"  skipped  {rel} (already exists)")
-    print("Next: fill CLAUDE.md and the flow context.md, then run lint_docs.py.")
+    print("Next: fill the project instructions and the flow context.md, then run lint_docs.py.")
     print(f"FLOW_ROOT={docs_dir}")
     return 0
 
