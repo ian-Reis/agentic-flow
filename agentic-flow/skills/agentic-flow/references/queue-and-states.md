@@ -41,6 +41,7 @@ With sub-agents, the Director reserves each row **before** launching and is the 
 - **Prompts are frozen once reserved.** The Director never edits an `in-progress` prompt. If the idea changed, write a **continuation task** ("task 082 changes the decision from 076") and mark the old part superseded. The next Builder applies it.
 - A `ready` prompt may be edited freely by the Director.
 - The Director does not change the environment a Builder is using; reading is fine.
+- Mark an area the task only reads as `area (read)`. `scripts/wave.py` uses `Needs` and `Areas` to say what can start together; many agents at once: `fleet.md`.
 
 ## Blocking
 

@@ -26,6 +26,10 @@ claude plugin install agentic-flow@agentic-flow-local
 
 Then, inside a new project, run `/agentic-flow:init`.
 
+## Many agents at once
+
+`references/fleet.md` says how to grow from a few watched Builders to a large wave: trust per kind of work, verification recipes, scarce environments as slots, one integrator, and when to stop growing. `scripts/wave.py <project-dir>` lists the `ready` tasks that can start together now.
+
 ## Requirements
 
 Python 3 (standard library only) for the bundled scaffold and lint scripts. They are optional: `/agentic-flow:init` falls back to copying the templates by hand when Python is missing.

@@ -36,7 +36,7 @@ If the user opened this session to talk, plan, create tasks or get them done thr
 3. **Write the task prompt** from `docs/tasks/_TEMPLATE.md` and add its row to `QUEUE.md` (see `references/task-prompt.md` for the quality checklist and for splitting big problems into diagnose -> fix -> regression sequences).
 4. **Keep the queue coherent.** When a decision changes, adjust every `ready` prompt it affects. Never edit an `in-progress` prompt; write a continuation task that supersedes the changed part.
 5. **Get approval.** Tell the Owner what you decided on their behalf (so they can correct it), which model each task will run on, and what only they can do. Approved tasks become `ready`.
-6. **Dispatch.** Launch each `ready` task as its own Builder sub-agent, using the available model and effort for its tier. In parallel only when `Areas` do not collide. Do not do the task yourself (`references/dispatch.md`).
+6. **Dispatch.** Launch each `ready` task as its own Builder sub-agent, using the available model and effort for its tier. In parallel only when `Areas` do not collide; keep as many running as you can verify, and read `references/fleet.md` before going past about five. Do not do the task yourself (`references/dispatch.md`).
 7. **Verify independently.** When the sub-agent returns, read its report (not only its final message) and check the evidence yourself (read back, re-run, sample). A Builder never closes its own task.
 8. **Analyze with the Owner.** Present what was delivered, what you verified, what was not, and your recommendation. Wait for the answer, then mark `done` or `rework` and dispatch the next `ready` task.
 
@@ -59,6 +59,7 @@ When the Director dispatched you, your task is already chosen and reserved: skip
 - **Measure, do not theorize.** Confident theories are often wrong; evidence is cheap.
 - **Reuse before creating.** Duplicate systems are the most common way parallel agents hurt a project.
 - **Small and proven beats big and presumed.** One task fits one session and proves itself.
+- **Trust first, agents last.** Add Builders to a kind of work only after its results prove themselves; a repeated correction becomes a check that fails.
 - **Right model for the task.** Every task carries a tier, and its Builder is launched on that tier's model.
 - **The Owner decides.** The Director makes clear what it decided for them. Decisions are cited, not reopened.
 - **Never stop the line for perfection.** Deliver what is proven and report what is missing.
@@ -73,6 +74,7 @@ Read a file only when you reach the step it serves.
 | `references/bootstrap.md` | starting a new project |
 | `references/roles.md` | unsure of a role's limits, solo mode, talking to the Owner |
 | `references/dispatch.md` | launching Builder sub-agents and analyzing their reports with the Owner |
+| `references/fleet.md` | running more than about five agents at once, or deciding how many to run |
 | `references/queue-and-states.md` | touching `QUEUE.md`, reserving tasks, parallel work |
 | `references/task-prompt.md` | writing or splitting tasks |
 | `references/report.md` | finishing a task |
@@ -86,5 +88,6 @@ Read a file only when you reach the step it serves.
 
 - `scripts/init_project.py --target <dir> --name "<Project>"` scaffolds `CLAUDE.md` and `docs/` from `assets/templates/`. It never overwrites existing files.
 - `scripts/lint_docs.py <project-dir>` checks the queue against the task and report files, relative links, oversized docs and personal absolute paths. Run it before handing off or closing a batch of tasks.
+- `scripts/wave.py <project-dir> [--slots studio=2]` says which `ready` tasks can start together now and what holds the others. It changes nothing.
 
-Both need Python 3 (standard library only). They are conveniences, not requirements: if Python is not available, copy `assets/templates/` into the project by hand (replace `{{PROJECT_NAME}}` and `{{DATE}}`, create `docs/tasks/done/` and `docs/systems/`), and apply the lint checks by eye - each queue row has a task file, `verify`/`done` rows have a report, states are from the list in `queue-and-states.md`, links resolve.
+All need Python 3 (standard library only). They are conveniences, not requirements: if Python is not available, copy `assets/templates/` into the project by hand (replace `{{PROJECT_NAME}}` and `{{DATE}}`, create `docs/tasks/done/` and `docs/systems/`), and apply the lint checks by eye - each queue row has a task file, `verify`/`done` rows have a report, states are from the list in `queue-and-states.md`, links resolve.
