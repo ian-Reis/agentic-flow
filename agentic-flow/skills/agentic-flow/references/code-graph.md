@@ -31,7 +31,7 @@ The index costs disk in every working copy (about 100 KB per source file in one 
 |---|---|
 | Who calls `Module.fn`? What does a change reach? | `codegraph callers "Module.fn"`, `codegraph impact "Module.fn"` |
 | Read some functions and how they connect | `codegraph explore "Name1 Name2 Name3"`, or the MCP tool with the same exact names |
-| Circular imports | `codegraph cycles` |
+| Circular imports | `codegraph cycles`, then open both files: it can take two files with the same name for one (3 of 3 were false in one project) |
 | "How does the payment work?" | plain search or the project's docs first, to learn the names; then the graph with those names |
 | Text, settings, data files, names built at run time | plain search |
 
