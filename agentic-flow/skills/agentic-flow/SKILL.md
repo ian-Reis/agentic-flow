@@ -83,11 +83,13 @@ Read a file only when you reach the step it serves.
 | `references/handoff.md` | ending a session mid-work, or kicking off a fresh session or sub-agent |
 | `references/model-routing.md` | choosing the tier and model of each task |
 | `references/docs-conventions.md` | creating or reorganizing docs |
+| `references/code-graph.md` | optional: a large codebase, to find callers and the reach of a change with fewer tokens |
 
 ## Scripts
 
 - `scripts/init_project.py --target <dir> --name "<Project>"` scaffolds `CLAUDE.md` and `docs/` from `assets/templates/`. It never overwrites existing files.
 - `scripts/lint_docs.py <project-dir>` checks the queue against the task and report files, relative links, oversized docs and personal absolute paths. Run it before handing off or closing a batch of tasks.
 - `scripts/wave.py <project-dir> [--slots studio=2]` says which `ready` tasks can start together now and what holds the others. It changes nothing.
+- `scripts/graph.py check|init|measure <project-dir>` (optional) says whether a code index is worth it, builds it outside git and measures how much it finds.
 
 All need Python 3 (standard library only). They are conveniences, not requirements: if Python is not available, copy `assets/templates/` into the project by hand (replace `{{PROJECT_NAME}}` and `{{DATE}}`, create `docs/tasks/done/` and `docs/systems/`), and apply the lint checks by eye - each queue row has a task file, `verify`/`done` rows have a report, states are from the list in `queue-and-states.md`, links resolve.

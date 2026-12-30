@@ -30,6 +30,10 @@ It creates `CLAUDE.md` and the flow tree from `assets/templates/` and fills in t
 
 Keep each as short as the project allows. They are read by every agent every time.
 
+## Optional: a code index
+
+In a codebase above about 300 source files, run `python <skill-dir>/scripts/graph.py check <project-dir>`. If it says it is worth it, propose it to the Owner (`code-graph.md`). A small or new project skips this and can add it later.
+
 ## 4. The first sequence is the safety net
 
 Before features, queue a first sequence of tasks that builds testing: unit tests for what exists plus an end-to-end smoke that runs in one command. Without a way to prove work, every later task rests on assumption and the flow cannot scale. If the project has nothing to test yet, the first task is to decide how it will be tested.

@@ -30,6 +30,10 @@ Then, inside a new project, run `/agentic-flow:init`.
 
 `references/fleet.md` says how to grow from a few watched Builders to a large wave: trust per kind of work, verification recipes, scarce environments as slots, one integrator, and when to stop growing. `scripts/wave.py <project-dir>` lists the `ready` tasks that can start together now.
 
+## Code index (optional)
+
+In a large codebase the Builders can ask an index who calls a function instead of reading many files. `scripts/graph.py` says whether it is worth it, builds it with [CodeGraph](https://github.com/colbymchenry/codegraph) outside git and measures how much it finds; `references/code-graph.md` says how to ask and what not to trust. The flow works without it.
+
 ## Requirements
 
 Python 3 (standard library only) for the bundled scaffold and lint scripts. They are optional: `/agentic-flow:init` falls back to copying the templates by hand when Python is missing.

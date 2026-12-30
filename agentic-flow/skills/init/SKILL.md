@@ -65,6 +65,8 @@ Edit, using what you learned in step 2 (replace the `<...>` placeholders; do not
 
 Keep each file as short as the project allows: every agent reads them every time.
 
+**Optional code index.** Run `python "${CLAUDE_PLUGIN_ROOT}/skills/agentic-flow/scripts/graph.py" check "."`. Only when it says `worth it: yes`, add one line to the final message offering it, with the cost (disk, and an extra tool to install). Never install or index without the Owner's yes. Rules: `${CLAUDE_PLUGIN_ROOT}/skills/agentic-flow/references/code-graph.md`.
+
 ## 5. Seed the first task: the safety net
 
 Create `<flow>/tasks/001-test-baseline.md` from `<flow>/tasks/_TEMPLATE.md` and add its row to `<flow>/flow/QUEUE.md` with status `draft` (the Owner approves it, then you set `ready`):

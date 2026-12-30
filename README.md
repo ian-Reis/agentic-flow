@@ -88,6 +88,7 @@ The method is documented in `agentic-flow/skills/agentic-flow/references/`:
 - session handoff and kickoff prompts
 - model routing by task complexity
 - documentation conventions
+- optional code index for large projects, with a script that measures how much it finds
 
 Two helper scripts live in `scripts/`: `init_project.py` scaffolds the files and `lint_docs.py` checks the queue against task and report files, broken links, oversized documents and personal paths.
 

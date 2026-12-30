@@ -20,6 +20,11 @@ Every Builder reads this in full at the start of every task: it changes. Permane
 
 Temporary test configuration must be reverted before a task is finished.
 
+## Finding code
+- Plain search first when you do not know the names yet, and for text, settings and data.
+- If this copy has a `.codegraph/` folder: `codegraph callers "Module.fn"` and `codegraph impact "Module.fn"` before changing a shared function. Exact names, never loose sentences.
+- Before deleting, renaming or changing a signature, confirm with a plain search. The index misses calls.
+
 ## Standards
 <Code style, comments, naming, UI/visual standard, language of code and docs.>
 
